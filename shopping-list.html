@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping list example</title>
+    <style>
+        li {
+            margin-bottom: 10px;
+        }
+
+        li button {
+            font-size: 12px;
+            margin-left: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My shopping list</h1>
+
+    <form>
+        <label for="item">Enter a new item:</label>
+        <input type="text" name="item" id="item">
+        <button>Add item</button>
+    </form>
+
+    <ul>
+
+    </ul>
+
+    <script>
+        const list = document.querySelector("ul");
+        const input = document.querySelector("#item"); //or const input = document.querySelector("input");
+        const button = document.querySelector("button");
+
+        button.addEventListener("click", (event) => {
+
+            // Since the input is wrapped in a form element, pressing 
+            // the Enter key will trigger the form to submit. The call 
+            // to preventDefault() will prevent the form from refreshing 
+            // the page so a new item can be added to the list instead.
+            event.preventDefault();
+
+            // storing the current value of the input in a variable
+            const myItem = input.value;
+
+            // clear the input element by setting its value to an empty string
+            input.value = '';
+
+            const listItem = document.createElement('li');
+            const listText = document.createElement('span');
+            const listBtn = document.createElement('button');
+
+            listItem.appendChild(listText);
+            listItem.appendChild(listBtn);
+
+            listText.textContent = myItem; // Set the text content of the span to the input value
+            listBtn.textContent = 'Delete';
+            
+            list.appendChild(listItem);
+
+            // event handler to the Delete button so that, when clicked, it removes the entire list item 
+            listBtn.addEventListener("click", () => {
+                list.removeChild(listItem);
+            })
+
+            //  focus the input element, so it's ready for entering the next shopping list item.
+            input.focus(); 
+            
+        })
+
+    </script>
+</body>
+</html>
